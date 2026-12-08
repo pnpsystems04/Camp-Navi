@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "name": "QA routing fixture - not an official campus survey",
+  "entryNodeId": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "point": [
+        121.053,
+        14.608
+      ]
+    },
+    {
+      "id": "b",
+      "point": [
+        121.0532,
+        14.608
+      ]
+    },
+    {
+      "id": "c",
+      "point": [
+        121.0534,
+        14.608
+      ]
+    },
+    {
+      "id": "d",
+      "point": [
+        121.0532,
+        14.6084
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "place",
+      "name": "QA route test building",
+      "code": "FIX",
+      "aliases": [],
+      "point": [
+        121.0534,
+        14.608
+      ],
+      "access": "public",
+      "footprint": [
+        [
+          121.05337,
+          14.60802
+        ],
+        [
+          121.0535,
+          14.60802
+        ],
+        [
+          121.0535,
+          14.60814
+        ],
+        [
+          121.05337,
+          14.60814
+        ],
+        [
+          121.05337,
+          14.60802
+        ]
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": "entry",
+      "placeId": "place",
+      "nodeId": "c",
+      "name": "Entrance",
+      "approved": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "ab",
+      "source": "a",
+      "target": "b",
+      "coordinates": [
+        [
+          121.053,
+          14.608
+        ],
+        [
+          121.0532,
+          14.608
+        ]
+      ],
+      "access": "public",
+      "open": true,
+      "direction": "both"
+    },
+    {
+      "id": "bc",
+      "source": "c",
+      "target": "b",
+      "coordinates": [
+        [
+          121.0534,
+          14.608
+        ],
+        [
+          121.0532,
+          14.608
+        ]
+      ],
+      "access": "public",
+      "open": true,
+      "direction": "both"
+    },
+    {
+      "id": "ad",
+      "source": "a",
+      "target": "d",
+      "coordinates": [
+        [
+          121.053,
+          14.608
+        ],
+        [
+          121.0532,
+          14.6084
+        ]
+      ],
+      "access": "public",
+      "open": true,
+      "direction": "both"
+    },
+    {
+      "id": "dc",
+      "source": "d",
+      "target": "c",
+      "coordinates": [
+        [
+          121.0532,
+          14.6084
+        ],
+        [
+          121.0534,
+          14.608
+        ]
+      ],
+      "access": "public",
+      "open": true,
+      "direction": "both"
+    }
+  ]
+}
