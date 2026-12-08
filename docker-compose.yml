@@ -1,0 +1,80 @@
+name: camp-navi
+
+services:
+  postgres:
+    image: pgrouting/pgrouting:latest
+    container_name: camp-navi-postgres
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-camp_navi}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-camp_navi_local_dev_secret_2026!}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+    networks:
+      - camp-navi-net
+
+  tileserver:
+    image: maptiler/tileserver-gl:latest
+    container_name: camp-navi-tileserver
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${TILESERVER_PORT:-8080}:8080"
+    volumes:
+      - tileserver_data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1024M
+    networks:
+      - camp-navi-net
+
+  redis:
+    image: redis:8.2-alpine
+    container_name: camp-navi-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    networks:
+      - camp-navi-net
+
+volumes:
+  postgres_data:
+    name: camp_navi_postgres_data
+  tileserver_data:
+    name: camp_navi_tileserver_data
+  redis_data:
+    name: camp_navi_redis_data
+
+networks:
+  camp-navi-net:
+    name: camp_navi_network
+    driver: bridge

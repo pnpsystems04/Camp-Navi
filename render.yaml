@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: camp-navi
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_DEV_OPERATIONS
+        value: "false"
+      - key: ALLOW_WS_QUERY_TOKEN
+        value: "false"
+      - key: ENABLE_OPERATIONAL_MONITOR
+        value: "false"
+      - key: ENABLE_RETENTION_JOB
+        value: "true"
+      - key: RETENTION_JOB_INTERVAL_MS
+        value: "86400000"
+      - key: RETENTION_JOB_BATCH_SIZE
+        value: "1000"
+      - key: READINESS_CACHE_TTL_MS
+        value: "5000"
+      - key: TRUSTED_PROXY_CIDRS
+        value: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,127.0.0.1/32,::1/128
+      - key: CORS_ORIGINS
+        value: https://camp-navi-jx8z.onrender.com
+      - key: LIVE_QR_SIGNING_SECRET
+        generateValue: true
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
